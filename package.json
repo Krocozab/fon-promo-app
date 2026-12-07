@@ -1,0 +1,50 @@
+{
+  "name": "fon-promo",
+  "version": "1.0.0",
+  "description": "Ловит промокоды Fonbet в Telegram и вводит их на сайте. Отдельное приложение на Electron.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:browser": "node server.js",
+    "build": "electron-builder --win dir --x64"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.64.1",
+    "qrcode": "^1.5.4",
+    "telegram": "^2.26.22"
+  },
+  "productName": "Fon Promo",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.fonpromo.app",
+    "productName": "Fon Promo",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!app-data/**",
+      "!debug/**",
+      "!.main-profile/**",
+      "!.browser-profile/**",
+      "!telegram-session.txt",
+      "!results*.csv",
+      "!filtered.csv",
+      "!*.cmd"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "signAndEditExecutable": false
+    }
+  }
+}

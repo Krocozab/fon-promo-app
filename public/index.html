@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fonbet promo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a1a'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='800' text-anchor='middle' fill='%231a1207'%3EF%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">F</div>
+    <div>
+      <h1>Fonbet promo</h1>
+      <p class="sub">Telegram и буфер → очередь → активация на сайте</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span id="pill" class="pill idle"><i class="dot"></i><span id="pillText">ожидание</span></span>
+    <div class="seg">
+      <button id="btnStart" class="primary" title="Запустить обработку очереди">▶ Старт</button>
+      <button id="btnPause" title="Пауза / продолжить">❚❚ Пауза</button>
+      <button id="btnStop" class="danger" title="Остановить">■ Стоп</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card hero">
+    <div class="hero-head">
+      <h2>Промокод</h2>
+      <span class="hint">Enter — активировать · <kbd>/</kbd> — фокус сюда</span>
+    </div>
+    <div class="promo-row">
+      <input id="promo" class="input promo-input" placeholder="Введи промокод" autocomplete="off" spellcheck="false" />
+      <button id="promoActivate" class="primary promo-btn">Активировать</button>
+    </div>
+    <div id="promoStatus" class="promo-status hidden"></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat ok"><span class="label">Успешно</span><b id="cSuccess">0</b></div>
+    <div class="stat bad"><span class="label">Ошибки</span><b id="cFail">0</b></div>
+    <div class="stat warn"><span class="label">Неясно</span><b id="cUnknown">0</b></div>
+    <div class="stat"><span class="label">В очереди</span><b id="cPending">0</b></div>
+    <div class="stat filt" title="Коды, которые фильтр не пустил на сайт с момента запуска"><span class="label">Отсеяно</span><b id="cFiltered">0</b></div>
+    <div class="stat accent"><span class="label">Успех</span><b id="cRate">—</b></div>
+  </section>
+
+  <div id="note" class="note hidden"></div>
+
+  <div class="layout">
+    <div class="col-main">
+      <section class="card">
+        <div class="card-head">
+          <h2>Очередь <span class="muted" id="queueCount"></span></h2>
+          <div class="head-actions">
+            <div class="tabs" id="queueTabs">
+              <button data-f="all" class="on">Все</button>
+              <button data-f="success">Успешно</button>
+              <button data-f="fail">Ошибки</button>
+              <button data-f="active">В работе</button>
+            </div>
+            <button id="btnClearFinished" class="ghost sm">Убрать завершённые</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Код</th><th>Источник</th><th>Статус</th><th>Ответ сайта</th><th title="От поста в Telegram до ответа сайта">Скорость</th><th>Время</th></tr></thead>
+            <tbody id="queue"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Каналы <span class="muted" id="statsSince"></span></h2>
+          <div class="tabs" id="chTabs">
+            <button data-f="all" class="on">Все</button>
+            <button data-f="good">Рабочие</button>
+            <button data-f="junk">Мусорные</button>
+          </div>
+        </div>
+        <div class="speed" id="speed"></div>
+        <div class="table-wrap ch-wrap">
+          <table class="ch-table">
+            <thead><tr>
+              <th>Канал</th>
+              <th class="r" title="Попыток на сайте">Попыток</th>
+              <th class="r" title="Настоящие коды: активированные + уже исчерпанные">Настоящие</th>
+              <th class="r">Успех</th>
+              <th class="r" title="Сайт не нашёл такой код">Мусор</th>
+              <th class="r" title="Не пущены фильтром">Отсеяно</th>
+              <th class="r" title="Медиана: от поста до ответа сайта по настоящим кодам">Скорость</th>
+              <th>Оценка</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="channels"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Журнал</h2></div>
+        <div id="log" class="log"></div>
+      </section>
+    </div>
+
+    <aside class="col-side">
+      <section class="card">
+        <div class="card-head"><h2>Источники</h2></div>
+
+        <div class="src-block">
+          <div class="src-title">
+            <b>Telegram Web</b>
+            <span id="twStatus" class="pill idle">выключен</span>
+          </div>
+          <p class="hint src-hint">Подключение по QR: Telegram → Настройки → Устройства → Подключить устройство. Вкладку web.telegram.org не закрывать.</p>
+          <div class="btn-row">
+            <button id="twConnect" class="primary sm">Подключить</button>
+            <button id="twStop" class="ghost sm">Остановить</button>
+          </div>
+          <div class="sublabel">Каналы под наблюдением</div>
+          <div id="twWatch" class="watchlist"></div>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="clipToggle" checked />
+          <span class="track"><span class="knob"></span></span>
+          <span><b>Буфер обмена</b><small>Ловить коды из скопированного текста</small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="autoStartToggle" checked />
+          <span class="track"><span class="knob"></span></span>
+          <span><b>Автостарт</b><small>Сразу активировать новый код</small></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Фильтр</h2><span id="fltPill" class="pill running">вкл</span></div>
+        <label class="toggle">
+          <input type="checkbox" id="fltEnabled" checked />
+          <span class="track"><span class="knob"></span></span>
+          <span><b>Проверять коды</b><small>Формат Fonbet: 8 символов, без 0 1 I L O</small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="fltTried" checked />
+          <span class="track"><span class="knob"></span></span>
+          <span><b>Не повторять</b><small>Пропускать коды, уже проверенные раньше</small></span>
+        </label>
+        <div class="sublabel">Чёрный список</div>
+        <textarea id="fltBlacklist" rows="2" placeholder="Слова через пробел: X64DBG 1080P"></textarea>
+        <div class="btn-row">
+          <button id="fltSave" class="sm">Сохранить</button>
+          <span class="hint">Код отсеивается, если содержит слово</span>
+        </div>
+        <div class="sublabel">Недавно отсеяно <span class="muted" id="rejCount"></span></div>
+        <div id="rejected" class="rejlist"></div>
+        <p class="hint foot">Ручной ввод фильтр не проверяет.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Добавить коды</h2></div>
+        <textarea id="manual" rows="4" placeholder="Коды по одному в строке&#10;или целое сообщение из Telegram"></textarea>
+        <p class="hint" style="margin:-4px 0 10px">Задания вида <b>(30+63)T(1+1)9CE3</b> решаются сами → <b>93T29CE3</b></p>
+        <div class="btn-row">
+          <button id="btnAdd" class="primary sm">Добавить</button>
+          <span class="hint inline">Ctrl+Enter</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Браузер</h2></div>
+        <div class="stack">
+          <button id="btnSite" class="line">Открыть сайт</button>
+          <button id="btnMain" class="line">Подключить основной браузер</button>
+          <button id="btnCheck" class="line">Проверить страницу</button>
+        </div>
+      </section>
+
+      <details class="card adv" id="advanced">
+        <summary><h2>Дополнительно</h2><span id="tgStatus" class="pill idle">API: выкл</span></summary>
+        <div class="adv-body">
+          <div class="sublabel">Telegram API (если Web не подходит)</div>
+          <p class="hint">api_id и api_hash с <a href="https://my.telegram.org" target="_blank" rel="noreferrer">my.telegram.org</a> → API development tools. Если провайдер блокирует MTProto, используй Telegram Web.</p>
+          <div class="form">
+            <input id="tgApiId" class="input" placeholder="api_id" inputmode="numeric" />
+            <input id="tgApiHash" class="input" placeholder="api_hash" />
+          </div>
+          <div class="btn-row">
+            <button id="tgSave" class="sm">Сохранить</button>
+            <button id="tgLogin" class="primary sm">Войти по QR</button>
+            <button id="tgLogout" class="ghost sm">Отключить</button>
+          </div>
+          <div id="tgMe" class="muted small"></div>
+          <div id="tgQrBox" class="qrbox hidden">
+            <img id="tgQr" alt="QR для входа в Telegram" />
+            <p>Отсканируй в Telegram → Настройки → Устройства → Подключить устройство.<br /><span class="muted">QR обновляется сам.</span></p>
+          </div>
+          <div id="tgPwdBox" class="form hidden">
+            <input id="tgPassword" class="input" type="password" placeholder="Пароль 2FA" />
+            <button id="tgPwdBtn" class="primary sm">Отправить</button>
+          </div>
+
+          <div class="sublabel">Отладка</div>
+          <div class="stack">
+            <button id="btnRefresh" class="line" title="Перечитать вход и куки из обычного профиля Яндекс Браузера">Обновить профиль входа</button>
+            <button id="btnScan" class="line" title="Сохранить структуру страницы в debug/scan.json">Сканировать DOM</button>
+          </div>
+        </div>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<div id="toasts" class="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>

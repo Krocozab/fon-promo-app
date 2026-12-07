@@ -1,0 +1,65 @@
+{
+  "url": "https://fon.bet/promos/promocode",
+  "minDelayMs": 80,
+  "maxDelayMs": 120,
+  "submitTimeoutMs": 12000,
+  "typeDelayMs": 5,
+  "settleMs": 60,
+  "disabledPollMs": 40,
+  "disabledWaitMs": 3000,
+  "resultPollMs": 120,
+  "headless": false,
+  "browserMode": "main",
+  "cdpPort": 9222,
+  "yandexExecutablePath": "C:\\Program Files\\Yandex\\YandexBrowser\\Application\\browser.exe",
+  "yandexUserDataDir": "%LOCALAPPDATA%\\Yandex\\YandexBrowser\\User Data",
+  "browserExecutablePath": "C:\\Program Files\\Yandex\\YandexBrowser\\Application\\browser.exe",
+  "autoStart": true,
+  "watchChannels": [],
+  "watchComments": true,
+  "commentWatchMs": 1800000,
+  "commentChannels": [],
+  "telegram": {
+    "apiId": 0,
+    "apiHash": "",
+    "channels": []
+  },
+  "inputSelectors": [
+    "input[placeholder*='ромокод' i]",
+    "input[placeholder*='promo' i]",
+    "input[name*='promo' i]",
+    "input[id*='promo' i]",
+    "input[type='text']",
+    "input:not([type])"
+  ],
+  "submitButtonText": "активировать|применить|проверить|получить|отправить|подтвердить",
+  "successKeywords": [
+    "активирован",
+    "успешно",
+    "получен",
+    "зачислен",
+    "принят",
+    "поздравляем"
+  ],
+  "failKeywords": [
+    "недействител",
+    "не удалось",
+    "неверн",
+    "ошибк",
+    "использован",
+    "истёк",
+    "истек",
+    "не найден",
+    "лимит",
+    "недоступ",
+    "уже был",
+    "не подходит",
+    "не существует"
+  ],
+  "telegramWebEnabled": false,
+  "filter": {
+    "ignoreChannels": [],
+    "skipTried": false,
+    "enabled": false
+  }
+}

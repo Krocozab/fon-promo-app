@@ -1,0 +1,11 @@
+# личные данные: не выкладывать
+node_modules/
+app-data/
+.main-profile/
+.browser-profile/
+telegram-session.txt
+results*.csv
+filtered.csv
+debug/
+# сборка
+dist/

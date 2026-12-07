@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+<title>Fon Promo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0f1115; color: #e6e8ee;
+    font: 13px/1 "Segoe UI", system-ui, sans-serif; user-select: none; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px;
+    border-bottom: 1px solid #23262f; }
+  .brand { font-weight: 700; letter-spacing: .3px; margin-right: 10px; color: #fff; }
+  .brand b { color: #e2393f; }
+  .tab { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px;
+    border: 1px solid transparent; border-radius: 8px; background: transparent; color: #9aa0ad;
+    font: inherit; cursor: pointer; }
+  .tab:hover { background: #181b22; color: #e6e8ee; }
+  .tab.on { background: #1d2029; border-color: #2c303b; color: #fff; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #3a3f4b; }
+  .tab[data-tab="panel"] .dot { background: #4f8cff; }
+  .tab[data-tab="fonbet"] .dot { background: #e2393f; }
+  .tab[data-tab="telegram"] .dot { background: #2aabee; }
+  .sp { flex: 1; }
+  .url { max-width: 42vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    color: #6b7180; font-size: 12px; margin-right: 6px; }
+  .ic { width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent;
+    color: #9aa0ad; font-size: 16px; cursor: pointer; }
+  .ic:hover { background: #181b22; color: #fff; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand">Fon<b>Promo</b></div>
+    <button class="tab on" data-tab="panel"><span class="dot"></span>Панель</button>
+    <button class="tab" data-tab="fonbet"><span class="dot"></span>Fonbet</button>
+    <button class="tab" data-tab="telegram"><span class="dot"></span>Telegram</button>
+    <div class="sp"></div>
+    <div class="url" id="url"></div>
+    <button class="ic" id="back" title="Назад">←</button>
+    <button class="ic" id="reload" title="Обновить вкладку">⟳</button>
+    <button class="ic" id="home" title="На стартовую страницу вкладки">⌂</button>
+  </div>
+<script>
+  const urls = {};
+  let active = 'panel';
+  const tabs = [...document.querySelectorAll('.tab')];
+  function paint() {
+    tabs.forEach((t) => t.classList.toggle('on', t.dataset.tab === active));
+    document.getElementById('url').textContent = active === 'panel' ? '' : (urls[active] || '');
+  }
+  tabs.forEach((t) => (t.onclick = () => window.fon.show(t.dataset.tab)));
+  document.getElementById('back').onclick = () => window.fon.back();
+  document.getElementById('reload').onclick = () => window.fon.reload();
+  document.getElementById('home').onclick = () => window.fon.home();
+  window.fon.onActive((name) => { active = name; paint(); });
+  window.fon.onUrl(({ name, url }) => { urls[name] = url; paint(); });
+  window.fon.list().then((s) => { active = s.active; paint(); });
+  // Ctrl+1/2/3 — быстрое переключение вкладок, когда фокус на полосе
+  document.addEventListener('keydown', (e) => {
+    if (!e.ctrlKey) return;
+    const map = { '1': 'panel', '2': 'fonbet', '3': 'telegram' };
+    if (map[e.key]) window.fon.show(map[e.key]);
+  });
+</script>
+</body>
+</html>
